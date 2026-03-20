@@ -12,6 +12,7 @@ htmlcov/
 .vscode/
 dist/
 build/
+*.egg-info/
 *.sqlite3
 *.db
 content/projects/**/exports/*
