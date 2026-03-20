@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Projects</h2>
+  {% if projects %}
+    {% for project in projects %}
+      <div class="card">
+        <strong>{{ project.title }}</strong>
+        <p class="muted">{{ project.project_id }}</p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="card">
+      <strong>No projects yet</strong>
+      <p class="muted">Create a sample project under <code>content/projects/</code>.</p>
+    </div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,45 @@
+{
+  "project_id": "sample-project",
+  "case_id": "sample-article-001",
+  "title": "Artifact-first note workflow 設計記事",
+  "theme": "複数AIを使った note 制作フローの半自動化",
+  "current_stage": "issue_discovery",
+  "completed_stages": [
+    "strategy_policy",
+    "article_spec_definition"
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "article-spec-v1",
+      "artifact_type": "ARTICLE_SPEC",
+      "version": 1,
+      "status": "approved",
+      "stage": "article_spec_definition",
+      "owner": "chatgpt",
+      "payload": {
+        "title_working": "Artifact-first な note 制作オーケストレータの作り方",
+        "theme": "note 制作ワークフローの半自動化",
+        "purpose": "意思決定コストを下げる実務フローを説明する",
+        "audience": "生成AIを使って記事制作する実務者",
+        "article_type": "how-to",
+        "value_goal": "構造化された制作フローを設計できるようにする"
+      },
+      "linked_artifact_ids": []
+    },
+    {
+      "artifact_id": "project-control-note-v1",
+      "artifact_type": "PROJECT_CONTROL_NOTE",
+      "version": 1,
+      "status": "reviewed",
+      "stage": "article_spec_definition",
+      "owner": "chatgpt",
+      "payload": {
+        "current_priority": "骨格作成を優先",
+        "next_recommended_stage": "issue_discovery"
+      },
+      "linked_artifact_ids": [
+        "article-spec-v1"
+      ]
+    }
+  ]
+}

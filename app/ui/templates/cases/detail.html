@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <strong>{{ case.title }}</strong>
+    <p class="muted">project: {{ case.project_id }} / case: {{ case.case_id }}</p>
+    <p>current_stage: <code>{{ case.current_stage.value }}</code></p>
+  </div>
+
+  <h3>Artifacts</h3>
+  {% for artifact in case.artifacts %}
+    <div class="card">
+      <strong>{{ artifact.artifact_type.value }}</strong>
+      <p class="muted">artifact_id: {{ artifact.artifact_id }} / version: {{ artifact.version }}</p>
+    </div>
+  {% endfor %}
+{% endblock %}

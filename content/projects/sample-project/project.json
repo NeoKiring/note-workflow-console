@@ -1,0 +1,8 @@
+{
+  "project_id": "sample-project",
+  "title": "Sample Note Workflow Project",
+  "description": "Bootstrap sample project for development.",
+  "case_ids": [
+    "sample-article-001"
+  ]
+}
