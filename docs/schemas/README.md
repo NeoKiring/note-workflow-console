@@ -36,3 +36,21 @@ MVP では、**全文を完全構造化すること**よりも、**最小必須�
 - linked_* 系フィールドの整合は取れるか
 - rendered 出力に必要な本文保持があるか
 - Prompt Package がこの schema を前提に破綻しないか
+
+
+## Schema-to-Code Baseline
+
+ISSUE-002 では、MVP で最初に固定する schema とコードの対応を以下に定義する。
+
+| Doc concept | Code | Notes |
+|---|---|---|
+| Common artifact fields | `app.domain.models.ArtifactRecord` | `artifact_id`, `artifact_type`, `version`, `status` を必須とし、`case_id`, `project_id`, `summary`, `body`, timestamp 群を保持する。 |
+| Workflow stage / provider / severity catalogs | `app.domain.enums` | `ArtifactType`, `WorkflowStage`, `ModelProvider`, `Severity` を `StrEnum` で固定する。 |
+| Core workflow containers | `app.domain.models.ArticleCase`, `Project`, `PromptPackage`, `ReviewDecision` | case/project/prompt/review の中心 model を Pydantic で表現する。 |
+| Required payload schemas | `app.domain.artifact_schemas` | `ARTICLE_SPEC`, `ISSUE_MAP`, `OUTLINE_PLAN`, `CLAIM_LEDGER`, `DRAFT_ARTICLE`, `REVIEW_REPORT` の最小 payload schema を定義する。 |
+| Required-field validation | `app.validators.artifact_validator` | 欠落検知と schema 形状検証を分離し、MVP validator の出発点にする。 |
+
+### MVP implementation notes
+
+- `ArtifactRecord.version` はコード上では整数 revision とし、将来ファイル名へ出力するときに `v1`, `v2` のような表記へ整形できる前提とする。
+- `ArtifactRecord.status` は docs の自由記述例より狭い `draft/reviewed/approved/archived` に限定し、差分追跡しやすい列挙として扱う。
